@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil Ustası · Yılbaşı Atölyesi</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="kar"></canvas>
+
+<!-- GİRİŞ -->
+<section id="ekran-giris" class="ekran aktif">
+  <div class="giris-kutu">
+    <h1>Şekil Ustası</h1>
+    <div class="alt">Yılbaşı Atölyesi · Hedef şekli aynısını yap!</div>
+    <div class="giris-karakterler">
+      <img src="img/elf_on.png" alt="">
+      <img src="img/noel_baba.png" alt="">
+    </div>
+    <div class="adimlar">
+      <span>⬛ Düz Şekiller</span><b>→</b><span>🕳️ Delik Ustası</span><b>→</b><span>🧊 3B Atölye</span>
+    </div>
+    <div class="giris-butonlar"><button id="basla" class="btn ana">Atölyeye Gir 🎄</button></div>
+  </div>
+</section>
+
+<!-- BÖLÜM SEÇME -->
+<section id="ekran-secim" class="ekran">
+  <header class="secim-ust">
+    <button class="yuvarlak-btn" id="secim-giris" title="Giriş ekranı">🏠</button>
+    <img src="img/elf_on.png" alt="" class="secim-karakter">
+    <div class="secim-baslik">
+      <h1 id="kisim-ad"></h1>
+      <h2 id="kisim-alt"></h2>
+    </div>
+    <div class="toplam-yildiz" id="toplam-yildiz"></div>
+  </header>
+  <div class="secim-govde">
+    <div class="kisim-sekmeler" id="kisim-sekmeler"></div>
+    <div id="secim-izgara"></div>
+  </div>
+</section>
+
+<!-- OYUN -->
+<section id="ekran-oyun" class="ekran">
+  <header class="ust">
+    <button class="yuvarlak-btn" id="oyun-geri" title="Bölümler">◀</button>
+    <h2 id="bolum-ad"></h2>
+    <div class="ust-yildiz" id="ust-yildiz"></div>
+  </header>
+  <main class="oyun-govde">
+    <aside class="hedef-panel">
+      <div class="panel-baslik">🎯 Hedef</div>
+      <div class="hedef-kutu"><canvas id="hedef-tuval"></canvas></div>
+      <div class="olcer">
+        <div class="olcer-satir" id="sekil-satir"><span>Şekil</span><div class="cubuk"><i id="sekil-cubuk"></i></div><b id="sekil-yuzde">0%</b></div>
+        <div class="olcer-satir" id="renk-satir"><span>Renk</span><div class="cubuk renk-c"><i id="renk-cubuk"></i></div><b id="renk-yuzde">–</b></div>
+        <div class="olcu-satir" id="olcu-satir" style="display:none"></div>
+      </div>
+      <div class="hedef-butonlar">
+        <button id="ipucu-btn" class="btn">💡 İpucu</button>
+        <button id="bitir-btn" class="btn ana" disabled>✔ Bitir</button>
+      </div>
+      <div class="balon-satir">
+        <img src="img/elf_on.png" alt="">
+        <div class="balon" id="ipucu-metin"></div>
+      </div>
+    </aside>
+
+    <section class="calisma">
+      <div class="arac-ust">
+        <button id="geri-al" class="btn kucuk" title="Geri al (Ctrl+Z)">↶ Geri al</button>
+        <button id="temizle" class="btn kucuk">🗑 Temizle</button>
+        <span class="bosluk"></span>
+        <span class="gorunum">
+          <button id="don-sol" class="btn kucuk" title="Sola dön (Q)">⟲</button>
+          <span>Görünüm</span>
+          <button id="don-sag" class="btn kucuk" title="Sağa dön (E)">⟳</button>
+        </span>
+        <span class="calisma-ad">Çalışma Düzlemi</span>
+      </div>
+      <div class="tuval-kutu"><canvas id="tuval"></canvas></div>
+    </section>
+
+    <aside class="sekil-panel" id="sekil-panel"></aside>
+  </main>
+</section>
+
+<!-- KAZANDIN -->
+<div id="kazandi" class="modal">
+  <div class="modal-kutu">
+    <div class="modal-yildiz" id="m-yildiz"></div>
+    <h2 id="m-baslik">Harika!</h2>
+    <ul id="m-liste"></ul>
+    <div class="m-not" id="m-not"></div>
+    <div class="modal-btn">
+      <button id="m-tekrar" class="btn">↺ Tekrar</button>
+      <button id="m-bolumler" class="btn">▦ Bölümler</button>
+      <button id="m-sonraki" class="btn ana">Sonraki ▶</button>
+    </div>
+  </div>
+</div>
+
+<div id="surukle-hayalet">＋</div>
+<canvas id="fx"></canvas>
+
+<script src="seviyeler.js"></script>
+<script src="cizim.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
